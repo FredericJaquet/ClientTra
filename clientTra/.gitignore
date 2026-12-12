@@ -34,3 +34,6 @@ build/
 
 # === Configuración sensible del backend ===
 src/main/resources/application.properties
+
+out/
+uploads/
