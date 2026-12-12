@@ -2,6 +2,7 @@ package com.frederic.clienttra.services;
 
 import com.frederic.clienttra.dto.GenericResponseDTO;
 import com.frederic.clienttra.dto.bases.BaseDocumentDTO;
+import com.frederic.clienttra.dto.create.UploadedInvoiceDTO;
 import com.frederic.clienttra.dto.read.DocumentDTO;
 import com.frederic.clienttra.dto.read.DocumentForListDTO;
 import com.frederic.clienttra.dto.read.ItemDTO;
@@ -353,6 +354,11 @@ public class CustomerInvoiceService implements DocumentService {
         });
         documentRepository.save(entity);
     }
+
+    /*@Override
+    public DocumentDTO getUploadedInvoiceInfo(UploadedInvoiceDTO uploadedInvoice) {
+        return null;
+    }*/
 
     /**
      * Validates that all orders belong to the specified company and are not already billed

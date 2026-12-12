@@ -2,6 +2,7 @@ package com.frederic.clienttra.services;
 
 import com.frederic.clienttra.dto.bases.BaseDocumentDTO;
 import com.frederic.clienttra.dto.create.CreateDocumentRequestDTO;
+import com.frederic.clienttra.dto.create.UploadedInvoiceDTO;
 import com.frederic.clienttra.dto.read.DocumentDTO;
 import com.frederic.clienttra.dto.read.DocumentForListDTO;
 import com.frederic.clienttra.enums.DocumentStatus;
@@ -87,4 +88,6 @@ public interface DocumentService {
      * @param id the ID of the document to soft delete
      */
     void softDeleteDocument(Integer id);
+
+    //DocumentDTO getUploadedInvoiceInfo(UploadedInvoiceDTO uploadedInvoice);
 }

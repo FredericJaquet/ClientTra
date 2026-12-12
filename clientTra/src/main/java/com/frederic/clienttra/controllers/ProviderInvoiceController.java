@@ -2,6 +2,7 @@ package com.frederic.clienttra.controllers;
 
 import com.frederic.clienttra.dto.GenericResponseDTO;
 import com.frederic.clienttra.dto.create.CreateDocumentRequestDTO;
+import com.frederic.clienttra.dto.create.UploadedInvoiceDTO;
 import com.frederic.clienttra.dto.read.DocumentDTO;
 import com.frederic.clienttra.dto.read.DocumentForListDTO;
 import com.frederic.clienttra.enums.DocumentStatus;
@@ -152,6 +153,14 @@ public class ProviderInvoiceController {
     public ResponseEntity<GenericResponseDTO> deleteProviderInvoice(@PathVariable Integer idDocument){
         documentService.softDeleteDocument(idDocument);
         return ResponseEntity.ok(new GenericResponseDTO("invoice.deleted.success"));
+    }
+
+    @PostMapping("/upload-pdf")
+    @PreAuthorize("hasAnyRole('ADMIN','ACCOUNTING')")
+    public ResponseEntity<DocumentDTO> uploadInvoice(@RequestBody UploadedInvoiceDTO uploadedInvoice){
+        DocumentDTO newInvoice = documentService.getUploadedInvoiceInfo(uploadedInvoice);
+
+        return ResponseEntity.ok(newInvoice);
     }
 
 }

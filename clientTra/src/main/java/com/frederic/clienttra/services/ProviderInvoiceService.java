@@ -1,6 +1,8 @@
 package com.frederic.clienttra.services;
 
 import com.frederic.clienttra.dto.bases.BaseDocumentDTO;
+import com.frederic.clienttra.dto.create.UploadedInvoiceDTO;
+import com.frederic.clienttra.dto.read.BaseCompanyMinimalDTO;
 import com.frederic.clienttra.dto.read.DocumentDTO;
 import com.frederic.clienttra.dto.read.DocumentForListDTO;
 import com.frederic.clienttra.entities.*;
@@ -9,8 +11,11 @@ import com.frederic.clienttra.enums.DocumentType;
 import com.frederic.clienttra.exceptions.*;
 import com.frederic.clienttra.mappers.DocumentMapper;
 import com.frederic.clienttra.projections.DocumentListProjection;
+import com.frederic.clienttra.projections.ProviderListProjection;
 import com.frederic.clienttra.repositories.*;
 import com.frederic.clienttra.utils.DocumentUtils;
+import com.frederic.clienttra.utils.InvoiceParsers.IInvoiceParser;
+import com.frederic.clienttra.utils.InvoiceParsers.ParserResolver;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -272,6 +277,22 @@ public class ProviderInvoiceService implements DocumentService {
             orderRepository.save(order);
         });
         documentRepository.save(entity);
+    }
+
+    //@Override
+    public DocumentDTO getUploadedInvoiceInfo(UploadedInvoiceDTO uploadedInvoice) {
+        ParserResolver resolver = new ParserResolver();
+        IInvoiceParser parser = resolver.getInvoiceParser(uploadedInvoice.getText());
+        Company owner = companyService.getCurrentCompanyOrThrow();
+
+        ProviderListProjection provider = providerRepository.findListByComNameOrLegalNameOrVatNumber(owner, parser.getVatOrName()).getFirst();
+        BaseCompanyMinimalDTO providerDto = BaseCompanyMinimalDTO.builder()
+                .idCompany(provider.getIdCompany())
+                .comName(provider.getComName())
+                .vatNumber(provider.getVatNumber())
+                .build();
+
+        return parser.parse(providerDto, uploadedInvoice.getText());
     }
 
     /**
